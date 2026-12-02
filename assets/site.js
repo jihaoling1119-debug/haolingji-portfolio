@@ -1,28 +1,34 @@
 const languageControls = document.querySelector(".languages");
 const buttons = [...languageControls.querySelectorAll("button")];
-const textEntries = [...document.querySelectorAll("[data-zh]")].map(element => ({
+const textEntries = [...document.querySelectorAll("[data-zh][data-en]")].map(element => ({
   element,
-  japanese: element.textContent,
-  chinese: element.dataset.zh,
+  translations: { ja: element.textContent, "zh-Hans": element.dataset.zh, en: element.dataset.en },
 }));
-const labelEntries = [...document.querySelectorAll("[data-zh-label]")].map(element => ({
+const labelEntries = [...document.querySelectorAll("[data-zh-label][data-en-label]")].map(element => ({
   element,
-  japanese: element.getAttribute("aria-label"),
-  chinese: element.dataset.zhLabel,
+  translations: {
+    ja: element.getAttribute("aria-label"),
+    "zh-Hans": element.dataset.zhLabel,
+    en: element.dataset.enLabel,
+  },
 }));
 const description = document.querySelector('meta[name="description"]');
+const metadata = {
+  ja: { title: document.title, description: description.content },
+  "zh-Hans": { title: "HAOLING JI — 陶艺家", description: "陶艺家 HAOLING JI 的官方网站。" },
+  en: { title: "HAOLING JI — Ceramic Artist", description: "The official website of ceramic artist Haoling Ji." },
+};
 
 function setLanguage(language) {
-  const chinese = language === "zh-Hans";
   document.documentElement.lang = language;
-  document.title = chinese ? "HAOLING JI — 陶艺家" : "HAOLING JI — 陶芸作家";
-  description.content = chinese ? "陶艺家 HAOLING JI 的官方网站。" : "陶芸作家 HAOLING JI の公式サイト。";
+  document.title = metadata[language].title;
+  description.content = metadata[language].description;
 
-  for (const entry of textEntries) {
-    entry.element.textContent = chinese ? entry.chinese : entry.japanese;
+  for (const { element, translations } of textEntries) {
+    element.textContent = translations[language];
   }
-  for (const entry of labelEntries) {
-    entry.element.setAttribute("aria-label", chinese ? entry.chinese : entry.japanese);
+  for (const { element, translations } of labelEntries) {
+    element.setAttribute("aria-label", translations[language]);
   }
   for (const button of buttons) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
@@ -31,8 +37,9 @@ function setLanguage(language) {
 
 const languageStorageKey = "haolingji-portfolio.language";
 try {
-  if (localStorage.getItem(languageStorageKey) === "zh-Hans") {
-    setLanguage("zh-Hans");
+  const savedLanguage = localStorage.getItem(languageStorageKey);
+  if (Object.hasOwn(metadata, savedLanguage)) {
+    setLanguage(savedLanguage);
   }
 } catch {
   // Language switching remains available when browser storage is blocked.
