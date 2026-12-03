@@ -4,14 +4,20 @@ const textEntries = [...document.querySelectorAll("[data-zh][data-en]")].map(ele
   element,
   translations: { ja: element.textContent, "zh-Hans": element.dataset.zh, en: element.dataset.en },
 }));
-const labelEntries = [...document.querySelectorAll("[data-zh-label][data-en-label]")].map(element => ({
-  element,
-  translations: {
-    ja: element.getAttribute("aria-label"),
-    "zh-Hans": element.dataset.zhLabel,
-    en: element.dataset.enLabel,
-  },
-}));
+const attributeEntries = [
+  ["aria-label", "label"],
+  ["alt", "alt"],
+].flatMap(([attribute, suffix]) =>
+  [...document.querySelectorAll(`[data-zh-${suffix}][data-en-${suffix}]`)].map(element => ({
+    element,
+    attribute,
+    translations: {
+      ja: element.getAttribute(attribute),
+      "zh-Hans": element.getAttribute(`data-zh-${suffix}`),
+      en: element.getAttribute(`data-en-${suffix}`),
+    },
+  }))
+);
 const description = document.querySelector('meta[name="description"]');
 const metadata = {
   ja: { title: document.title, description: description.content },
@@ -27,8 +33,8 @@ function setLanguage(language) {
   for (const { element, translations } of textEntries) {
     element.textContent = translations[language];
   }
-  for (const { element, translations } of labelEntries) {
-    element.setAttribute("aria-label", translations[language]);
+  for (const { element, attribute, translations } of attributeEntries) {
+    element.setAttribute(attribute, translations[language]);
   }
   for (const button of buttons) {
     button.setAttribute("aria-pressed", String(button.dataset.language === language));
