@@ -23,8 +23,7 @@
 
 ## 字体
 
-`assets/fonts/` 包含本地 WOFF2 字体 Noto Serif JP、Noto Serif SC 和 Cormorant Garamond，以及各自的 SIL Open Font License。字体保留 300–500 字重和当前页面所用字符。新增字符若超出子集覆盖范围，浏览器会使用系统衬线字体。添加作品资料后，可从上游字体重新生成 WOFF2 子集以覆盖新文案。
+英文优先使用系统的 Helvetica Neue，依次回退至 Helvetica、Arial 和默认无衬线字体。日语与简体中文使用 `assets/fonts/` 中自行托管的 Noto Sans JP 和 Noto Sans SC 400 字重 WOFF2 子集，附 SIL Open Font License。新增字符超出子集覆盖范围时，浏览器使用对应语言的系统无衬线备用字体。更新文案后，可从上游字体重新生成子集。
 
-- [Noto Serif JP](https://github.com/google/fonts/tree/main/ofl/notoserifjp)
-- [Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc)
-- [Cormorant Garamond](https://github.com/google/fonts/tree/main/ofl/cormorantgaramond)
+- [Noto Sans JP](https://github.com/google/fonts/tree/main/ofl/notosansjp)
+- [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)

@@ -1,24 +1,16 @@
 @font-face {
-  font-family: "Noto Serif JP";
-  src: url("./fonts/notoserifjp.woff2") format("woff2");
+  font-family: "Noto Sans JP";
+  src: url("./fonts/notosansjp.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 500;
+  font-weight: 400;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Noto Serif SC";
-  src: url("./fonts/notoserifsc.woff2") format("woff2");
+  font-family: "Noto Sans SC";
+  src: url("./fonts/notosanssc.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./fonts/cormorantgaramond.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 500;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -28,8 +20,10 @@
   --muted: #4c4c4c;
   --line: #dedede;
   --gutter: clamp(1.25rem, 5vw, 6rem);
-  --latin: "Cormorant Garamond", "Baskerville", "Times New Roman", serif;
-  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS PMincho", serif;
+  --latin: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --japanese: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --simplified-chinese: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--latin);
   font-size: 100%;
   font-weight: 400;
   line-height: 1.8;
@@ -37,8 +31,8 @@
   background: #fff;
 }
 
-:root[lang="zh-Hans"] { font-family: "Noto Serif SC", "Songti SC", SimSun, serif; }
-:root[lang="en"] { font-family: var(--latin); font-size: 112.5%; }
+:root:lang(ja) { font-family: var(--japanese); }
+:root:lang(zh-Hans) { font-family: var(--simplified-chinese); }
 
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; }
@@ -79,7 +73,7 @@ button { font: inherit; }
   font-family: var(--latin);
   font-size: 1.125rem;
   font-weight: 300;
-  letter-spacing: .13em;
+  letter-spacing: .15em;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -140,10 +134,10 @@ button { font: inherit; }
 h1 {
   margin: .28em 0 .18em;
   font-family: var(--latin);
-  font-size: clamp(2.65rem, 6.3vw, 7.5rem);
+  font-size: clamp(2.25rem, 5.6vw, 7.5rem);
   font-weight: 300;
-  letter-spacing: .045em;
-  line-height: .9;
+  letter-spacing: .075em;
+  line-height: 1.05;
 }
 
 .hero-caption { margin: 1.6rem 0 .8rem; color: var(--muted); }
