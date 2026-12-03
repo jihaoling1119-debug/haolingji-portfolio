@@ -7,6 +7,7 @@ const textEntries = [...document.querySelectorAll("[data-zh][data-en]")].map(ele
 const attributeEntries = [
   ["aria-label", "label"],
   ["alt", "alt"],
+  ["content", "content"],
 ].flatMap(([attribute, suffix]) =>
   [...document.querySelectorAll(`[data-zh-${suffix}][data-en-${suffix}]`)].map(element => ({
     element,
@@ -21,8 +22,8 @@ const attributeEntries = [
 const description = document.querySelector('meta[name="description"]');
 const metadata = {
   ja: { title: document.title, description: description.content },
-  "zh-Hans": { title: "HAOLING JI — 陶艺家", description: "陶艺家 HAOLING JI 的官方网站。" },
-  en: { title: "HAOLING JI — Ceramic Artist", description: "The official website of ceramic artist Haoling Ji." },
+  "zh-Hans": { title: document.querySelector("title").dataset.zh ?? "HAOLING JI — 陶艺家", description: "陶艺家 HAOLING JI 的官方网站。" },
+  en: { title: document.querySelector("title").dataset.en ?? "HAOLING JI — Ceramic Artist", description: "The official website of ceramic artist Haoling Ji." },
 };
 
 function setLanguage(language) {
