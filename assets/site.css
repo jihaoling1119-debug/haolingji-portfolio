@@ -222,3 +222,10 @@ h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 400; line-
   .hero, .archive-row, .works-grid, .work-detail article { grid-template-columns: minmax(0, 1fr); }
   .header nav { column-gap: 1rem; }
 }
+
+.editorial-copy { max-width: 48rem; min-width: 0; }
+.editorial-copy p + p { margin-top: 1.2rem; }
+.editorial-copy h3 { font-size: 1.05rem; font-weight: 500; margin: 2rem 0 .65rem; }
+.cv-list { list-style: none; padding: 0; margin: 0; }
+.cv-list li + li { margin-top: .6rem; }
+.work-description { margin: 1.5rem 0 0; color: var(--muted); line-height: 1.8; }
