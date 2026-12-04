@@ -64,3 +64,51 @@ for (const button of buttons) {
   });
 }
 languageControls.hidden = false;
+
+(() => {
+  const header = document.querySelector(".header");
+  const original = header.querySelector("nav");
+  const mq = matchMedia("(max-width: 61rem)");
+  const toggle = document.createElement("button");
+  toggle.className = "menu-toggle";
+  toggle.type = "button";
+  toggle.setAttribute("aria-controls","mobile-menu");
+  toggle.setAttribute("aria-expanded","false");
+  toggle.innerHTML = '<svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>';
+  const shade = document.createElement("div");
+  shade.className = "menu-shade"; shade.hidden = true;
+  const panel = document.createElement("aside");
+  panel.className = "mobile-menu"; panel.id = "mobile-menu"; panel.hidden = true;
+  panel.setAttribute("role","dialog"); panel.setAttribute("aria-modal","true");
+  const close = document.createElement("button");
+  close.type = "button"; close.className = "menu-close"; close.textContent = "×";
+  const nav = original.cloneNode(true);
+  panel.append(close,nav); header.append(toggle); document.body.append(shade,panel);
+  header.classList.add("menu-ready");
+  function sync() {
+    const lang = document.documentElement.lang;
+    const labels = lang === "ja" ? ["メニュー","閉じる"] : lang === "zh-Hans" ? ["菜单","关闭菜单"] : ["Menu","Close menu"];
+    toggle.setAttribute("aria-label",labels[0]); panel.setAttribute("aria-label",labels[0]); close.setAttribute("aria-label",labels[1]);
+    nav.setAttribute("aria-label",original.getAttribute("aria-label"));
+    [...nav.querySelectorAll("a")].forEach((a,i)=>a.textContent=original.querySelectorAll("a")[i].textContent);
+  }
+  function setOpen(open,restore=true) {
+    if(open) sync();
+    panel.hidden = shade.hidden = !open;
+    toggle.setAttribute("aria-expanded",String(open));
+    document.body.classList.toggle("menu-open",open);
+    if(open) close.focus(); else if(restore) toggle.focus();
+  }
+  toggle.addEventListener("click",()=>setOpen(panel.hidden));
+  close.addEventListener("click",()=>setOpen(false));
+  shade.addEventListener("click",()=>setOpen(false));
+  nav.addEventListener("click",e=>{if(e.target.closest("a"))setOpen(false,false);});
+  document.addEventListener("keydown",e=>{
+    if(panel.hidden)return;
+    if(e.key==="Escape"){e.preventDefault();setOpen(false);}
+    if(e.key==="Tab"){const nodes=[close,...nav.querySelectorAll("a")];const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  });
+  mq.addEventListener("change",e=>{if(!e.matches)setOpen(false,false);});
+  new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  sync();
+})();
