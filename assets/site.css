@@ -21,8 +21,8 @@
   --line: #dedede;
   --gutter: clamp(1.25rem, 5vw, 6rem);
   --latin: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --japanese: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-  --simplified-chinese: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --japanese: "Hiragino Sans", Meiryo, "Yu Gothic", "Noto Sans JP", sans-serif;
+  --simplified-chinese: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
   font-family: var(--latin);
   font-size: 100%;
   font-weight: 400;
@@ -229,3 +229,13 @@ h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 400; line-
 .cv-list { list-style: none; padding: 0; margin: 0; }
 .cv-list li + li { margin-top: .6rem; }
 .work-description { margin: 1.5rem 0 0; color: var(--muted); line-height: 1.8; }
+
+/* Consistent body typography across language versions. */
+.editorial-copy p, .cv-list li, .work-description, .hero-caption, .work-facts {
+  font-family: inherit;
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  color: #333333;
+  line-height: 1.8;
+}
