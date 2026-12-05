@@ -261,3 +261,6 @@ h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 400; line-
 .news-list .news-row{display:grid;grid-template-columns:minmax(100px,180px) minmax(0,1fr);gap:24px;align-items:center}.news-list .news-row[hidden]{display:none!important}.news-cover{display:block;aspect-ratio:4/3;background:#f1f1ef;overflow:hidden}.news-cover img{width:100%;height:100%;object-fit:contain;display:block}.news-info{display:grid;gap:8px}.news-gallery img{height:auto;max-height:none}@media(max-width:600px){.news-list .news-row{grid-template-columns:112px minmax(0,1fr);gap:14px}.news-info h3{font-size:1rem}}
 
 .news-poster{max-width:520px;margin:24px auto 32px}.news-poster img{width:100%;height:auto}
+
+/* Trim screenshot edge artifacts without changing original poster files. */
+img[src$="/aperto-poster.webp"],img[src$="/aperto-tower.webp"]{clip-path:inset(0 1.2% 0 0)}
