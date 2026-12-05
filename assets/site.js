@@ -112,3 +112,6 @@ languageControls.hidden = false;
   new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   sync();
 })();
+
+const filters=[...document.querySelectorAll('[data-filter]')];for(const b of filters)b.addEventListener('click',()=>{for(const x of filters)x.setAttribute('aria-pressed',String(x===b));for(const row of document.querySelectorAll('.news-row'))row.hidden=b.dataset.filter!=='all'&&row.dataset.category!==b.dataset.filter;});
+const contact=document.querySelector('.contact-form');if(contact)contact.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(contact);location.href='mailto:jihaoling1119@outlook.com?subject='+encodeURIComponent('Website inquiry — '+d.get('name'))+'&body='+encodeURIComponent(d.get('message')+'\n\n'+d.get('name')+'\n'+d.get('email'));});
