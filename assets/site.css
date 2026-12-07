@@ -266,3 +266,8 @@ h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.65rem); font-weight: 400; line-
 
 /* Trim screenshot edge artifacts without changing original poster files. */
 img[src$="/aperto-poster.webp"],img[src$="/aperto-tower.webp"]{clip-path:inset(0 1.2% 0 0)}
+
+@media (max-width: 40rem) {
+  .works-grid .work-card-wide { grid-column: 1 / -1; }
+  .works-grid .work-card-wide img { aspect-ratio: auto; height: auto; }
+}
