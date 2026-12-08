@@ -275,7 +275,7 @@ img[src$="/aperto-poster.webp"],img[src$="/aperto-tower.webp"]{clip-path:inset(0
 /* Match the 2024 Citipati thumbnail to the Tower cover dimensions. */
 .works-grid .work-card[href="./works/linzhu.html"] img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
 
-/* Keep portrait covers full column width without cropping the sculpture. */
-.works-grid .work-card[href="./works/tower-2026.html"] img,
-.works-grid .work-card[href="./works/tower-2025.html"] img,
-.works-grid .work-card[href="./works/lion-incense.html"] img { width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; }
+
+
+/* Consistent portrait thumbnail dimensions; detail images remain unchanged. */
+.works-grid .work-card:not(.work-card-wide) img { display:block; width:100%; height:auto; aspect-ratio:4 / 5; object-fit:cover; object-position:center; }
